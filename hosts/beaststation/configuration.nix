@@ -51,6 +51,7 @@ in {
       ookla-speedtest
       pciutils
       usbutils
+      smartmontools
     ];
 
     # custom /etc stuff
@@ -261,6 +262,26 @@ in {
         # this option does not work; will return error
         enableMail = false;
       };
+    };
+
+    # disk health monitoring, mails via msmtp
+    smartd = {
+      enable = true;
+      autodetect = true;
+
+      notifications = {
+        mail = {
+          enable = true;
+          sender = "server@dominik-schwaiger.ch";
+          recipient = "root";
+        };
+        wall.enable = true;
+        # test = true; # test mail on start
+      };
+
+      # short test daily 02:00, long test on the 15th 03:00
+      # temp warn at 45°C, critical at 55°C
+      defaults.autodetected = "-a -o on -S on -n standby,q -s (S/../.././02|L/../15/./03) -W 4,45,55";
     };
 
     # automatic snapshots of zfs datasets
