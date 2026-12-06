@@ -131,7 +131,6 @@ in {
       availableKernelModules = ["r8169"];
 
       systemd = {
-        enable = true;
         # Write the ZFS unlock command to root's profile so it runs automatically
         # when an admin SSHs in during boot; killall zfs unblocks systemd's wait
         services.zfs-setup-unlock = {
