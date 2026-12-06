@@ -52,7 +52,7 @@ in {
       systemPackages = extensions ++ [gnome-tweaks gnome-firmware];
 
       gnome.excludePackages = [
-        gnome-photos
+        loupe
         gnome-tour
         gedit # text editor
         cheese # webcam tool
