@@ -53,6 +53,7 @@ in {
 
             pull.rebase = true;
             push.autoSetupRemote = true;
+            branch.autoSetupMerge = "simple";
             init.defaultBranch = "main";
           };
 
