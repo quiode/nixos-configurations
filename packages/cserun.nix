@@ -10,9 +10,9 @@ rustPlatform.buildRustPackage rec {
   pname = "cserun";
   version = "0.1.1";
 
-  nativeBuildInputs = lib.optionals stdenv.isLinux [pkg-config];
+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [pkg-config];
 
-  buildInputs = lib.optionals stdenv.isLinux [openssl];
+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [openssl];
 
   src = fetchFromGitHub {
     owner = "xxxbrian";

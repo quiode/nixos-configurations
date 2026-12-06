@@ -25,14 +25,14 @@ mkShellNoCC {
     (writeShellApplication {
       name = "upgrade-now";
       text = ''
-        nh os switch
+        nix flake check --extra-experimental-features nix-command --extra-experimental-features flakes --all-systems && nh os switch
       '';
     })
 
     (writeShellApplication {
       name = "upgrade-later";
       text = ''
-        nh os boot
+        nix flake check --extra-experimental-features nix-command --extra-experimental-features flakes --all-systems && nh os boot
       '';
     })
 
