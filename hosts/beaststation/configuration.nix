@@ -66,6 +66,11 @@ in {
   };
 
   modules = {
+    programs.tmux = {
+      enable = true;
+      users = config.modules.users.main;
+    };
+
     services = {
       zfs = {
         enable = true;
